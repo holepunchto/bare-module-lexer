@@ -1,10 +1,12 @@
-cmake_minimum_required(VERSION 3.25)
+cmake_minimum_required(VERSION 4.0)
 
 find_package(cmake-bare REQUIRED PATHS node_modules/cmake-bare)
+find_package(cmake-fetch REQUIRED PATHS node_modules/cmake-fetch)
 find_package(cmake-napi REQUIRED PATHS node_modules/cmake-napi)
-find_package(cmake-npm REQUIRED PATHS node_modules/cmake-npm)
 
 project(bare_module_lexer C)
+
+fetch_package("github:holepunchto/libnapish#8cbfe78")
 
 add_bare_module(bare_module_lexer)
 
@@ -22,17 +24,8 @@ target_sources(
     binding.c
 )
 
-target_compile_definitions(
+target_link_libraries(
   ${bare_module_lexer_napi}
   PRIVATE
-    NAPI_VERSION=9
-    NAPI_EXPERIMENTAL
-)
-
-resolve_node_module(bare-compat-napi compat)
-
-target_include_directories(
-  ${bare_module_lexer_napi}
-  PRIVATE
-    "${compat}/include"
+    napish::static
 )
