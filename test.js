@@ -657,6 +657,13 @@ test('exports["name"]', (t) => {
   })
 })
 
+test('exports.name and exports[name] in equality comparisons', (t) => {
+  t.alike(lex('exports.foo == 1; exports.bar === 1; exports["baz"] == 1; exports["qux"] === 1'), {
+    imports: [],
+    exports: []
+  })
+})
+
 test('exports[computed] with non-string index', (t) => {
   t.alike(lex('exports[foo] = 1'), {
     imports: [],

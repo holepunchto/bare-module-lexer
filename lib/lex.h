@@ -2091,8 +2091,8 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
 
       i = bare_module_lexer__skip_trivia(s, n, i);
 
-      // exports\.[\w$]+ =
-      if (c(0) == '=') {
+      // exports\.[\w$]+ =[^=]
+      if (c(0) == '=' && c(1) != '=') {
         i++;
 
         err = bare_module_lexer__add_export(ctx, es, ss, se);
@@ -2119,8 +2119,8 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
 
             i = bare_module_lexer__skip_trivia(s, n, i);
 
-            // exports\[['"].*['"][^\]]*\] =
-            if (c(0) == '=') {
+            // exports\[['"].*['"][^\]]*\] =[^=]
+            if (c(0) == '=' && c(1) != '=') {
               i++;
 
               err = bare_module_lexer__add_export(ctx, es, ss, se);
