@@ -626,6 +626,16 @@ test('exports.name', (t) => {
   })
 })
 
+test('exports.name in comma-separated statements', (t) => {
+  t.alike(lex('function f(){exports.foo(a,b)},exports.bar=c,exports.baz=d'), {
+    imports: [],
+    exports: [
+      { name: 'bar', position: [31, 39, 42] },
+      { name: 'baz', position: [45, 53, 56] }
+    ]
+  })
+})
+
 test('module.exports.name', (t) => {
   t.alike(lex('module.exports.foo = 42'), {
     imports: [],

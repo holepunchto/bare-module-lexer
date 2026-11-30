@@ -2083,13 +2083,15 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
 
       ss = i;
 
-      while (i < n && !ws(u(0)) && u(0) != '=') i++;
+      while (i < n && idl(u(0))) i++;
 
       se = i;
 
+      if (se == ss) continue;
+
       i = bare_module_lexer__skip_trivia(s, n, i);
 
-      // exports\.[^\s=] =
+      // exports\.[\w$]+ =
       if (c(0) == '=') {
         i++;
 
