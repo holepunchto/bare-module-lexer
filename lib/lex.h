@@ -816,6 +816,264 @@ bare_module_lexer__lex_regex(const utf8_t *s, size_t n, size_t i, size_t *result
   return -1;
 }
 
+// Maximum number of nested JSX elements and expression containers tracked.
+// Deeper nesting is not taken for JSX.
+#define BARE_MODULE_LEXER__JSX_DEPTH 64
+
+static inline bool
+bare_module_lexer__is_jsx_name(uint8_t c) {
+  return idl(c) || c == '-' || c == '.' || c == ':';
+}
+
+static size_t
+bare_module_lexer__skip_jsx_element(const utf8_t *s, size_t n, size_t i, int depth);
+
+// Skip a JSX expression container from its '{' to just past the matching
+// '}'. Elements inside it are skipped as JSX, so that their text is not taken
+// for code. Returns SIZE_MAX if the container does not close.
+static inline size_t
+bare_module_lexer__skip_jsx_expression(const utf8_t *s, size_t n, size_t i, int depth) {
+  size_t level = 0;
+
+  // Whether the last token ended an expression, after which '<' compares.
+  bool operand = false;
+
+  i++;
+
+  while (i < n) {
+    uint8_t ch = u(0);
+
+    if (ws(ch) || (ch == '/' && i + 1 < n && (u(1) == '/' || u(1) == '*'))) {
+      i = bare_module_lexer__skip_trivia(s, n, i);
+      continue;
+    }
+
+    if (ch == '\'' || ch == '"') {
+      size_t vs, ve;
+      bare_module_lexer__lex_string(s, n, &i, &vs, &ve);
+      operand = true;
+      continue;
+    }
+
+    if (ch == '`') {
+      i = bare_module_lexer__skip_template(s, n, i);
+      operand = true;
+      continue;
+    }
+
+    if (ch == '/' && !operand) {
+      size_t j;
+      if (bare_module_lexer__lex_regex(s, n, i, &j) >= 0) {
+        i = j;
+        operand = true;
+        continue;
+      }
+    }
+
+    if (ch == '<' && !operand) {
+      size_t j = bare_module_lexer__skip_jsx_element(s, n, i, depth + 1);
+
+      if (j != SIZE_MAX) {
+        i = j;
+        operand = true;
+        continue;
+      }
+    }
+
+    if (ch == '{' || ch == '(' || ch == '[') {
+      level++;
+      i++;
+      operand = false;
+      continue;
+    }
+
+    if (ch == '}' || ch == ')' || ch == ']') {
+      if (level == 0) return ch == '}' ? i + 1 : SIZE_MAX;
+      level--;
+      i++;
+      operand = true;
+      continue;
+    }
+
+    if (idl(ch)) {
+      size_t ks = i;
+      while (i < n && idl(u(0))) i++;
+      operand = bare_module_lexer__classify_kw(s, ks, i - ks) == bare_module_lexer__prev_expr;
+      continue;
+    }
+
+    i++;
+    operand = false;
+  }
+
+  return SIZE_MAX;
+}
+
+// Skip a JSX element from its '<' to just past its end, to check that what
+// looks like JSX is: Each element must close, with a closing tag naming its
+// opening tag. Returns SIZE_MAX for anything else, such as a TypeScript type
+// assertion or a generic parameter list.
+static size_t
+bare_module_lexer__skip_jsx_element(const utf8_t *s, size_t n, size_t i, int depth) {
+  if (depth > BARE_MODULE_LEXER__JSX_DEPTH) return SIZE_MAX;
+
+  i++;
+
+  size_t ns = i;
+  while (i < n && bare_module_lexer__is_jsx_name(u(0))) i++;
+  size_t nl = i - ns;
+
+  // A tag names an element or is empty, for a fragment.
+  if (nl > 0 && !idsl(s[ns])) return SIZE_MAX;
+
+  while (true) {
+    i = bare_module_lexer__skip_trivia(s, n, i);
+
+    if (i >= n) return SIZE_MAX;
+
+    uint8_t ch = u(0);
+
+    if (ch == '/') return c(1) == '>' ? i + 2 : SIZE_MAX;
+
+    if (ch == '>') {
+      i++;
+      break;
+    }
+
+    if (nl == 0) return SIZE_MAX;
+
+    if (ch == '{') {
+      i = bare_module_lexer__skip_jsx_expression(s, n, i, depth);
+      if (i == SIZE_MAX) return SIZE_MAX;
+      continue;
+    }
+
+    if (ch == '"' || ch == '\'') {
+      i++;
+      while (i < n && u(0) != ch) i++;
+      if (i >= n) return SIZE_MAX;
+      i++;
+      continue;
+    }
+
+    if (ch == '=') {
+      i++;
+      continue;
+    }
+
+    if (bare_module_lexer__is_jsx_name(ch)) {
+      while (i < n && bare_module_lexer__is_jsx_name(u(0))) i++;
+      continue;
+    }
+
+    return SIZE_MAX;
+  }
+
+  while (i < n) {
+    uint8_t ch = u(0);
+
+    if (ch == '{') {
+      i = bare_module_lexer__skip_jsx_expression(s, n, i, depth);
+      if (i == SIZE_MAX) return SIZE_MAX;
+      continue;
+    }
+
+    if (ch == '<' && c(1) == '/') {
+      size_t p = bare_module_lexer__skip_trivia(s, n, i + 2);
+      size_t cs = p;
+      while (p < n && bare_module_lexer__is_jsx_name(s[p])) p++;
+
+      if (p - cs != nl || memcmp(&s[cs], &s[ns], nl) != 0) return SIZE_MAX;
+
+      p = bare_module_lexer__skip_trivia(s, n, p);
+
+      return p < n && s[p] == '>' ? p + 1 : SIZE_MAX;
+    }
+
+    if (ch == '<') {
+      i = bare_module_lexer__skip_jsx_element(s, n, i, depth + 1);
+      if (i == SIZE_MAX) return SIZE_MAX;
+      continue;
+    }
+
+    // Text may not hold '>' or '}', which also ends a dry run over code early.
+    if (ch == '>' || ch == '}') return SIZE_MAX;
+
+    i++;
+  }
+
+  return SIZE_MAX;
+}
+
+// Scan JSX that skip_jsx_element() has accepted, from i, with `depth`
+// elements open and `tag` set inside an opening tag. Returns true when it
+// stops just past the '{' of an expression container, whose code the caller
+// lexes, and false once the outermost element has ended.
+static inline bool
+bare_module_lexer__lex_jsx(const utf8_t *s, size_t n, size_t *pi, int *depth, bool *tag) {
+  size_t i = *pi;
+
+  while (i < n) {
+    uint8_t ch = u(0);
+
+    if (ch == '{') {
+      *pi = i + 1;
+      return true;
+    }
+
+    if (*tag) {
+      if (ch == '/' && c(1) == '>') {
+        i += 2;
+        *tag = false;
+        if (--*depth == 0) break;
+        continue;
+      }
+
+      if (ch == '>') {
+        i++;
+        *tag = false;
+        continue;
+      }
+
+      if (ch == '"' || ch == '\'') {
+        i++;
+        while (i < n && u(0) != ch) i++;
+        i++;
+        continue;
+      }
+
+      if (ch == '/' && i + 1 < n && (u(1) == '/' || u(1) == '*')) {
+        i = bare_module_lexer__skip_trivia(s, n, i);
+        continue;
+      }
+
+      i++;
+      continue;
+    }
+
+    if (ch == '<') {
+      if (c(1) == '/') {
+        while (i < n && u(0) != '>') i++;
+        i++;
+        if (--*depth == 0) break;
+        continue;
+      }
+
+      i++;
+      while (i < n && bare_module_lexer__is_jsx_name(u(0))) i++;
+      ++*depth;
+      *tag = true;
+      continue;
+    }
+
+    i++;
+  }
+
+  *pi = i > n ? n : i;
+
+  return false;
+}
+
 // Parse a '.addon[.resolve]', '.asset', or '.resolve' member suffix at i
 // (s[i] == '.'), OR'ing the matching type flags. Returns the index past the
 // suffix and any trailing trivia, or i unchanged when the members don't
@@ -1216,6 +1474,17 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
   // entered, so the matching '}' can resume template content scanning.
   size_t template_stack[BARE_MODULE_LEXER__TEMPLATE_DEPTH];
   int template_depth = 0;
+
+  // Open JSX expression containers: The brace depth inside each '{', and the
+  // state of the JSX scan to resume at the matching '}'.
+  struct {
+    size_t brace_depth;
+    int depth;
+    bool tag;
+  } jsx_stack[BARE_MODULE_LEXER__JSX_DEPTH];
+  int jsx_stack_len = 0;
+  int jsx_depth = 0;
+  bool jsx_tag = false;
   size_t brace_depth = 0;
   size_t paren_depth = 0;
   size_t bracket_depth = 0;
@@ -1300,6 +1569,37 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
       } else {
         prev = bare_module_lexer__prev_expr;
       }
+      continue;
+    }
+
+    // JSX, where an expression may start. Its text is skipped, and the code of
+    // each expression container is handed back to this loop; the matching '}'
+    // resumes the JSX through the container stack. What does not close as JSX
+    // is taken for an operator, such as a TypeScript type assertion.
+    if (ch == '<' && prev == bare_module_lexer__prev_op && bare_module_lexer__skip_jsx_element(s, n, i, 0) != SIZE_MAX) {
+      jsx_depth = 0;
+      jsx_tag = false;
+
+      jsx : if (bare_module_lexer__lex_jsx(s, n, &i, &jsx_depth, &jsx_tag)) {
+        if (jsx_stack_len < BARE_MODULE_LEXER__JSX_DEPTH) {
+          brace_depth++;
+          jsx_stack[jsx_stack_len].brace_depth = brace_depth;
+          jsx_stack[jsx_stack_len].depth = jsx_depth;
+          jsx_stack[jsx_stack_len].tag = jsx_tag;
+          jsx_stack_len++;
+          prev = bare_module_lexer__prev_op;
+          continue;
+        }
+
+        // Nested too deeply to track - skip the container wholesale rather
+        // than failing.
+        size_t j = bare_module_lexer__skip_jsx_expression(s, n, i - 1, 0);
+        i = j == SIZE_MAX ? n : j;
+
+        goto jsx;
+      }
+
+      prev = bare_module_lexer__prev_expr;
       continue;
     }
 
@@ -1824,6 +2124,10 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
 
           i += 7;
 
+          // An expression follows, which may start with JSX or a regular
+          // expression.
+          prev = bare_module_lexer__prev_op;
+
           err = bare_module_lexer__add_export(ctx, es, ss, se);
           if (err < 0) goto err;
         }
@@ -1966,6 +2270,17 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
         i++;
 
         goto template;
+      }
+
+      // The '}' closing an open JSX expression container resumes the JSX.
+      if (jsx_stack_len > 0 && brace_depth == jsx_stack[jsx_stack_len - 1].brace_depth) {
+        jsx_stack_len--;
+        brace_depth--;
+        jsx_depth = jsx_stack[jsx_stack_len].depth;
+        jsx_tag = jsx_stack[jsx_stack_len].tag;
+        i++;
+
+        goto jsx;
       }
 
       if (brace_depth > 0) brace_depth--;
