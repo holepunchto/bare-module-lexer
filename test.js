@@ -2835,6 +2835,63 @@ test('template literal inside skipped type', (t) => {
   })
 })
 
+test('JSX text is not lexed as code', (t) => {
+  t.alike(specifiers("const a = <Text>Don't</Text>\nrequire('./b')"), ['./b'])
+  t.alike(specifiers("const a = <><Text>Don't</Text></>\nrequire('./b')"), ['./b'], 'fragment')
+  t.alike(specifiers("const a = <Foo.Bar>won't</Foo.Bar>\nrequire('./b')"), ['./b'], 'member tag')
+  t.alike(
+    specifiers("const A = () => c ? <A>don't</A> : <B>won't</B>\nrequire('./b')"),
+    ['./b'],
+    'after an arrow and in a conditional'
+  )
+})
+
+test('JSX expressions are lexed as code', (t) => {
+  t.alike(
+    specifiers(
+      "const a = <View style={require('./a')} label=\"it's\">\n" +
+        "  {items.map((x) => <Text key={x}>It's {require('./b')}</Text>)}\n" +
+        "  {`it's ${require('./c')}`}\n" +
+        "  {/* don't */}\n" +
+        '</View>\n' +
+        "require('./d')"
+    ),
+    ['./a', './b', './c', './d']
+  )
+})
+
+test('JSX in a template substitution', (t) => {
+  t.alike(specifiers("const s = `${<A>{x}</A>}`\nrequire('./b')"), ['./b'])
+})
+
+test('JSX after export default', (t) => {
+  t.alike(specifiers("export default <Foo>Don't</Foo>\nrequire('./b')"), ['./b'])
+})
+
+test('a regular expression in a JSX expression container', (t) => {
+  t.alike(specifiers("const a = <A>{x.match(/}/)}Don't</A>\nrequire('./b')"), ['./b'])
+})
+
+test('JSX after return', (t) => {
+  t.alike(
+    specifiers("function A() {\n  return <Text>can't {require('./a')}</Text>\n}\nrequire('./b')"),
+    ['./a', './b']
+  )
+})
+
+test('comparisons and type syntax are not lexed as JSX', (t) => {
+  t.alike(specifiers("if (a < b) require('./a')\nconst c = d < e && f > g\nrequire('./b')"), [
+    './a',
+    './b'
+  ])
+  t.alike(specifiers("const f = <T,>(x: T) => x\nrequire('./a')"), ['./a'], 'generic arrow')
+  t.alike(
+    specifiers("const x = <string>y\nrequire('./a')\nconst z = <Foo>w\nrequire('./b')"),
+    ['./a', './b'],
+    'type assertion'
+  )
+})
+
 test('input must be a string or buffer', (t) => {
   for (const input of [undefined, null, 123, {}, [], () => {}, true]) {
     t.exception.all(() => lex(input), /must be a string or buffer/)
@@ -3079,3 +3136,7 @@ test('a detached input does not outlive the borrow', (t) => {
 
   t.pass()
 })
+
+function specifiers(input) {
+  return lex(input).imports.map((entry) => entry.specifier)
+}
