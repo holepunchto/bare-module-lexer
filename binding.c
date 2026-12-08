@@ -234,6 +234,13 @@ bare_module_lexer__create_result(js_env_t *env, const bare_module_lexer_t *ctx, 
   err = js_set_named_property(env, object, "exports", exports);
   if (err < 0) return err;
 
+  js_value_t *module_syntax;
+  err = js_get_boolean(env, ctx->module_syntax, &module_syntax);
+  assert(err == 0);
+
+  err = js_set_named_property(env, object, "moduleSyntax", module_syntax);
+  if (err < 0) return err;
+
   *result = object;
 
   return 0;

@@ -23,7 +23,10 @@ interface Export {
 }
 
 /**
- * Lex `input` for import and export statements, returning the detected `imports` and `exports`.
+ * Lex `input` for import and export statements, returning the detected `imports` and `exports`,
+ * and whether `input` has syntax that only an ES module may have: an `import` or `export`
+ * statement, or `import.meta`. A dynamic `import()` is not such syntax, nor is a TypeScript `import
+ * x = require()`, `export =`, or a type-only import or export.
  * @param input - The source to lex, as a string or buffer. A buffer backed by a `SharedArrayBuffer`
  * is copied before it is lexed, so the result describes one input; transfer a plain `ArrayBuffer`
  * when that copy matters.
@@ -38,6 +41,7 @@ declare function lex(
 ): {
   imports: Import[]
   exports: Export[]
+  moduleSyntax: boolean
 }
 
 declare namespace lex {

@@ -14,7 +14,8 @@ test("require('id')", (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -29,7 +30,8 @@ test('require("id")', (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -44,7 +46,8 @@ test("require.resolve('id')", (t) => {
         position: [0, 17, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -59,7 +62,8 @@ test('require.resolve("id")', (t) => {
         position: [0, 17, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -74,7 +78,8 @@ test('require.addon()', (t) => {
         position: [0, 14, 14]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -89,7 +94,8 @@ test("require.addon('id')", (t) => {
         position: [0, 15, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -104,7 +110,8 @@ test('require.addon("id")', (t) => {
         position: [0, 15, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -119,7 +126,8 @@ test("require.addon('id', __filename)", (t) => {
         position: [0, 15, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -134,7 +142,8 @@ test('require.addon("id", __filename)', (t) => {
         position: [0, 15, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -149,7 +158,8 @@ test('require.addon.resolve()', (t) => {
         position: [0, 22, 22]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -164,7 +174,8 @@ test("require.addon.resolve('id')", (t) => {
         position: [0, 23, 33]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -179,7 +190,8 @@ test('require.addon.resolve("id")', (t) => {
         position: [0, 23, 33]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -194,7 +206,8 @@ test("require.asset('id')", (t) => {
         position: [0, 15, 24]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -209,7 +222,8 @@ test('require.asset("id")', (t) => {
         position: [0, 15, 24]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -224,7 +238,8 @@ test("require.asset('id', __filename)", (t) => {
         position: [0, 15, 24]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -239,7 +254,8 @@ test("require.resolve('id', __filename)", (t) => {
         position: [0, 17, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -254,7 +270,8 @@ test("require.resolve('id', { with: { imports: 'id' } })", (t) => {
         position: [0, 17, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -269,7 +286,8 @@ test("require.resolve('id', __filename, { with: { imports: 'id' } })", (t) => {
         position: [0, 17, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -284,14 +302,16 @@ test("require.resolve('id', __filename, {})", (t) => {
         position: [0, 17, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test("require.resolve('id', __filename, opts)", (t) => {
   t.alike(lex("require.resolve('./foo.js', __filename, opts)"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -300,7 +320,8 @@ test("require.resolve('id', notTheModule, { with: { imports: 'id' } })", (t) => 
     lex("require.resolve('./foo.js', notTheModule, { with: { imports: './imports.json' } })"),
     {
       imports: [],
-      exports: []
+      exports: [],
+      moduleSyntax: false
     }
   )
 })
@@ -308,28 +329,32 @@ test("require.resolve('id', notTheModule, { with: { imports: 'id' } })", (t) => 
 test("require.addon.resolve('id', { with: { imports: 'id' } })", (t) => {
   t.alike(lex("require.addon.resolve('./foo.bare', { with: { imports: './imports.json' } })"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test("require.asset('id', { with: { imports: 'id' } })", (t) => {
   t.alike(lex("require.asset('./foo.txt', { with: { imports: './imports.json' } })"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test("require.asset('id', notTheModule)", (t) => {
   t.alike(lex("require.asset('./foo.txt', notTheModule)"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test("require.asset('id', __dirname)", (t) => {
   t.alike(lex("require.asset('./foo.txt', __dirname)"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -344,14 +369,16 @@ test("require.addon('id', require('./other'))", (t) => {
         position: [28, 37, 44]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('require.addon(binding)', (t) => {
   t.alike(lex('require.addon(binding)'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -366,7 +393,8 @@ test("require('id', { with: { type: 'name' } })", (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("require('./foo.js', { with: { type: 'script', imports: './imports.json' } })"), {
@@ -379,7 +407,8 @@ test("require('id', { with: { type: 'name' } })", (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -394,7 +423,8 @@ test('require("id", { with: { type: "name" } })', (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex('require("./foo.js", { with: { type: "script", imports: "./imports.json" } })'), {
@@ -407,7 +437,8 @@ test('require("id", { with: { type: "name" } })', (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -422,7 +453,8 @@ test("require('id', { with: { 'name': 'name' } })", (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -437,7 +469,8 @@ test("require('id', binding)", (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("import('./foo.js', binding)"), {
@@ -450,7 +483,8 @@ test("require('id', binding)", (t) => {
         position: [0, 8, 16]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -465,7 +499,8 @@ test("module.require('id')", (t) => {
         position: [7, 16, 24]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -480,7 +515,8 @@ test("spread require('id')", (t) => {
         position: [7, 16, 24]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -495,7 +531,8 @@ test('module.exports = require', (t) => {
         position: [17, 26, 34]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -510,7 +547,8 @@ test('exports = require', (t) => {
         position: [10, 19, 27]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -525,7 +563,8 @@ test('module.exports = exports = require', (t) => {
         position: [27, 36, 44]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -540,7 +579,8 @@ test('module.exports = require.addon', (t) => {
         position: [17, 32, 42]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -555,7 +595,8 @@ test('exports = require.addon', (t) => {
         position: [10, 25, 35]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -570,7 +611,8 @@ test('module.exports = exports = require.addon', (t) => {
         position: [27, 42, 52]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -585,7 +627,8 @@ test('module.exports = require.asset', (t) => {
         position: [17, 32, 41]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -600,7 +643,8 @@ test('exports = require.asset', (t) => {
         position: [10, 25, 34]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -615,14 +659,16 @@ test('module.exports = exports = require.asset', (t) => {
         position: [27, 42, 51]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('exports.name', (t) => {
   t.alike(lex('exports.foo = 42'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 8, 11] }]
+    exports: [{ name: 'foo', position: [0, 8, 11] }],
+    moduleSyntax: false
   })
 })
 
@@ -632,70 +678,80 @@ test('exports.name in comma-separated statements', (t) => {
     exports: [
       { name: 'bar', position: [31, 39, 42] },
       { name: 'baz', position: [45, 53, 56] }
-    ]
+    ],
+    moduleSyntax: false
   })
 })
 
 test('module.exports.name', (t) => {
   t.alike(lex('module.exports.foo = 42'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 15, 18] }]
+    exports: [{ name: 'foo', position: [0, 15, 18] }],
+    moduleSyntax: false
   })
 })
 
 test("exports['name']", (t) => {
   t.alike(lex("exports['foo'] = 42"), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 9, 12] }]
+    exports: [{ name: 'foo', position: [0, 9, 12] }],
+    moduleSyntax: false
   })
 })
 
 test('exports["name"]', (t) => {
   t.alike(lex('exports["foo"] = 42'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 9, 12] }]
+    exports: [{ name: 'foo', position: [0, 9, 12] }],
+    moduleSyntax: false
   })
 })
 
 test('exports.name and exports[name] in equality comparisons', (t) => {
   t.alike(lex('exports.foo == 1; exports.bar === 1; exports["baz"] == 1; exports["qux"] === 1'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('exports[computed] with non-string index', (t) => {
   t.alike(lex('exports[foo] = 1'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test("module.exports['name']", (t) => {
   t.alike(lex("module.exports['foo'] = 42"), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 16, 19] }]
+    exports: [{ name: 'foo', position: [0, 16, 19] }],
+    moduleSyntax: false
   })
 })
 
 test('module.exports["name"]', (t) => {
   t.alike(lex('module.exports["foo"] = 42'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 16, 19] }]
+    exports: [{ name: 'foo', position: [0, 16, 19] }],
+    moduleSyntax: false
   })
 })
 
 test('module.exports = {}', (t) => {
   t.alike(lex('module.exports = {}'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('module.exports = { name }', (t) => {
   t.alike(lex('module.exports = { foo }'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 19, 22] }]
+    exports: [{ name: 'foo', position: [0, 19, 22] }],
+    moduleSyntax: false
   })
 })
 
@@ -705,7 +761,8 @@ test('module.exports = { name, name }', (t) => {
     exports: [
       { name: 'foo', position: [0, 19, 22] },
       { name: 'bar', position: [0, 24, 27] }
-    ]
+    ],
+    moduleSyntax: false
   })
 
   t.alike(lex('module.exports = { foo,\n bar }'), {
@@ -713,7 +770,8 @@ test('module.exports = { name, name }', (t) => {
     exports: [
       { name: 'foo', position: [0, 19, 22] },
       { name: 'bar', position: [0, 25, 28] }
-    ]
+    ],
+    moduleSyntax: false
   })
 })
 
@@ -723,7 +781,8 @@ test('module.exports = { name: value, name }', (t) => {
     exports: [
       { name: 'a', position: [0, 19, 20] },
       { name: 'b', position: [0, 25, 26] }
-    ]
+    ],
+    moduleSyntax: false
   })
 
   t.alike(lex('module.exports = { a: fn(1, 2), b: [3, 4], c: { d: 5 }, e }'), {
@@ -733,7 +792,8 @@ test('module.exports = { name: value, name }', (t) => {
       { name: 'b', position: [0, 32, 33] },
       { name: 'c', position: [0, 43, 44] },
       { name: 'e', position: [0, 56, 57] }
-    ]
+    ],
+    moduleSyntax: false
   })
 
   t.alike(
@@ -766,7 +826,8 @@ test('module.exports = { name: value, name }', (t) => {
         { name: 'a', position: [0, 19, 20] },
         { name: 'b', position: [0, 41, 42] },
         { name: 'c', position: [0, 63, 64] }
-      ]
+      ],
+      moduleSyntax: false
     }
   )
 })
@@ -774,14 +835,16 @@ test('module.exports = { name: value, name }', (t) => {
 test('module.exports = { ...spread, name }', (t) => {
   t.alike(lex('module.exports = { ...spread, a }'), {
     imports: [],
-    exports: [{ name: 'a', position: [0, 30, 31] }]
+    exports: [{ name: 'a', position: [0, 30, 31] }],
+    moduleSyntax: false
   })
 })
 
 test('module.exports = { get name() {} }', (t) => {
   t.alike(lex('module.exports = { get foo() { return 1 } }'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 23, 26] }]
+    exports: [{ name: 'foo', position: [0, 23, 26] }],
+    moduleSyntax: false
   })
 })
 
@@ -796,7 +859,8 @@ test('module.exports = { get name() { return require(...) } }', (t) => {
         position: [38, 47, 53]
       }
     ],
-    exports: [{ name: 'foo', position: [0, 23, 26] }]
+    exports: [{ name: 'foo', position: [0, 23, 26] }],
+    moduleSyntax: false
   })
 
   t.alike(lex("module.exports = { foo, get bar() { return require.addon.resolve('.') } }"), {
@@ -812,7 +876,8 @@ test('module.exports = { get name() { return require(...) } }', (t) => {
     exports: [
       { name: 'foo', position: [0, 19, 22] },
       { name: 'bar', position: [0, 28, 31] }
-    ]
+    ],
+    moduleSyntax: false
   })
 })
 
@@ -827,7 +892,8 @@ test('module.exports = { name() { return require(...) } }', (t) => {
         position: [34, 43, 49]
       }
     ],
-    exports: [{ name: 'baz', position: [0, 19, 22] }]
+    exports: [{ name: 'baz', position: [0, 19, 22] }],
+    moduleSyntax: false
   })
 })
 
@@ -842,7 +908,8 @@ test('module.exports = { *name() { return require(...) } }', (t) => {
         position: [35, 44, 50]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -857,7 +924,8 @@ test('module.exports = { ...require(...) }', (t) => {
         position: [22, 31, 37]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("module.exports = { foo, ...require('./a.js'), bar }"), {
@@ -873,7 +941,8 @@ test('module.exports = { ...require(...) }', (t) => {
     exports: [
       { name: 'foo', position: [0, 19, 22] },
       { name: 'bar', position: [0, 46, 49] }
-    ]
+    ],
+    moduleSyntax: false
   })
 })
 
@@ -888,7 +957,8 @@ test('module.exports = { "name": require(...) }', (t) => {
         position: [26, 35, 41]
       }
     ],
-    exports: [{ name: 'foo', position: [0, 20, 23] }]
+    exports: [{ name: 'foo', position: [0, 20, 23] }],
+    moduleSyntax: false
   })
 
   t.alike(lex("module.exports = { 'foo-bar': 1, baz }"), {
@@ -896,14 +966,16 @@ test('module.exports = { "name": require(...) }', (t) => {
     exports: [
       { name: 'foo-bar', position: [0, 20, 27] },
       { name: 'baz', position: [0, 33, 36] }
-    ]
+    ],
+    moduleSyntax: false
   })
 })
 
 test('module.exports = { ["name"]: ... }', (t) => {
   t.alike(lex("module.exports = { ['foo-bar']: 1 }"), {
     imports: [],
-    exports: [{ name: 'foo-bar', position: [0, 21, 28] }]
+    exports: [{ name: 'foo-bar', position: [0, 21, 28] }],
+    moduleSyntax: false
   })
 })
 
@@ -918,7 +990,8 @@ test('module.exports = { "name"() {} }', (t) => {
         position: [36, 45, 51]
       }
     ],
-    exports: [{ name: 'foo', position: [0, 20, 23] }]
+    exports: [{ name: 'foo', position: [0, 20, 23] }],
+    moduleSyntax: false
   })
 })
 
@@ -933,7 +1006,8 @@ test('module.exports = { [computed]: require(...) }', (t) => {
         position: [26, 35, 41]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("module.exports = { [require('./k.js')]: 1 }"), {
@@ -946,14 +1020,16 @@ test('module.exports = { [computed]: require(...) }', (t) => {
         position: [20, 29, 35]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('module.exports = { unicode name }', (t) => {
   t.alike(lex('module.exports = { caf\u00e9 }'), {
     imports: [],
-    exports: [{ name: 'caf\u00e9', position: [0, 19, 24] }]
+    exports: [{ name: 'caf\u00e9', position: [0, 19, 24] }],
+    moduleSyntax: false
   })
 })
 
@@ -963,28 +1039,32 @@ test('exports = { name, name }', (t) => {
     exports: [
       { name: 'foo', position: [0, 12, 15] },
       { name: 'bar', position: [0, 17, 20] }
-    ]
+    ],
+    moduleSyntax: false
   })
 })
 
 test('export const name', (t) => {
   t.alike(lex('export const foo = 42'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 13, 16] }]
+    exports: [{ name: 'foo', position: [0, 13, 16] }],
+    moduleSyntax: true
   })
 })
 
 test('export let name', (t) => {
   t.alike(lex('export let foo = 42'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 11, 14] }]
+    exports: [{ name: 'foo', position: [0, 11, 14] }],
+    moduleSyntax: true
   })
 })
 
 test('export var name', (t) => {
   t.alike(lex('export var foo = 42'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 11, 14] }]
+    exports: [{ name: 'foo', position: [0, 11, 14] }],
+    moduleSyntax: true
   })
 })
 
@@ -994,7 +1074,8 @@ test('export const name, name', (t) => {
     exports: [
       { name: 'a', position: [0, 13, 14] },
       { name: 'b', position: [0, 20, 21] }
-    ]
+    ],
+    moduleSyntax: true
   })
 
   t.alike(lex('export let a, b'), {
@@ -1002,7 +1083,8 @@ test('export const name, name', (t) => {
     exports: [
       { name: 'a', position: [0, 11, 12] },
       { name: 'b', position: [0, 14, 15] }
-    ]
+    ],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const a = fn(1, 2), b = [3, 4]'), {
@@ -1010,7 +1092,8 @@ test('export const name, name', (t) => {
     exports: [
       { name: 'a', position: [0, 13, 14] },
       { name: 'b', position: [0, 27, 28] }
-    ]
+    ],
+    moduleSyntax: true
   })
 })
 
@@ -1028,7 +1111,8 @@ test('export const name = require', (t) => {
     exports: [
       { name: 'a', position: [0, 13, 14] },
       { name: 'b', position: [0, 38, 39] }
-    ]
+    ],
+    moduleSyntax: true
   })
 
   t.alike(lex("export const a = 1\nconst x = require('./foo.js')"), {
@@ -1041,14 +1125,16 @@ test('export const name = require', (t) => {
         position: [29, 38, 46]
       }
     ],
-    exports: [{ name: 'a', position: [0, 13, 14] }]
+    exports: [{ name: 'a', position: [0, 13, 14] }],
+    moduleSyntax: true
   })
 })
 
 test('export const declarator list and ASI', (t) => {
   t.alike(lex('export const a = 1\nf = g, h = j'), {
     imports: [],
-    exports: [{ name: 'a', position: [0, 13, 14] }]
+    exports: [{ name: 'a', position: [0, 13, 14] }],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const a = 1\n  , b = 2'), {
@@ -1056,7 +1142,8 @@ test('export const declarator list and ASI', (t) => {
     exports: [
       { name: 'a', position: [0, 13, 14] },
       { name: 'b', position: [0, 23, 24] }
-    ]
+    ],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const a = fn(\n  1,\n  2\n), b = 3'), {
@@ -1064,7 +1151,8 @@ test('export const declarator list and ASI', (t) => {
     exports: [
       { name: 'a', position: [0, 13, 14] },
       { name: 'b', position: [0, 33, 34] }
-    ]
+    ],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const a = 1\r\nconst x = require("./foo.js")'), {
@@ -1077,7 +1165,8 @@ test('export const declarator list and ASI', (t) => {
         position: [30, 39, 47]
       }
     ],
-    exports: [{ name: 'a', position: [0, 13, 14] }]
+    exports: [{ name: 'a', position: [0, 13, 14] }],
+    moduleSyntax: true
   })
 })
 
@@ -1087,22 +1176,26 @@ test('export const { pattern }', (t) => {
     exports: [
       { name: 'a', position: [0, 15, 16] },
       { name: 'b', position: [0, 18, 19] }
-    ]
+    ],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const { a: x } = obj'), {
     imports: [],
-    exports: [{ name: 'x', position: [0, 18, 19] }]
+    exports: [{ name: 'x', position: [0, 18, 19] }],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const { a = 1 } = obj'), {
     imports: [],
-    exports: [{ name: 'a', position: [0, 15, 16] }]
+    exports: [{ name: 'a', position: [0, 15, 16] }],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const { a = `t${x}` } = obj'), {
     imports: [],
-    exports: [{ name: 'a', position: [0, 15, 16] }]
+    exports: [{ name: 'a', position: [0, 15, 16] }],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const { a, ...rest } = obj'), {
@@ -1110,17 +1203,20 @@ test('export const { pattern }', (t) => {
     exports: [
       { name: 'a', position: [0, 15, 16] },
       { name: 'rest', position: [0, 21, 25] }
-    ]
+    ],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const { a: { b } } = obj'), {
     imports: [],
-    exports: [{ name: 'b', position: [0, 20, 21] }]
+    exports: [{ name: 'b', position: [0, 20, 21] }],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const { a: [b] } = obj'), {
     imports: [],
-    exports: [{ name: 'b', position: [0, 19, 20] }]
+    exports: [{ name: 'b', position: [0, 19, 20] }],
+    moduleSyntax: true
   })
 })
 
@@ -1130,7 +1226,8 @@ test('export const [ pattern ]', (t) => {
     exports: [
       { name: 'a', position: [0, 14, 15] },
       { name: 'b', position: [0, 19, 20] }
-    ]
+    ],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const [a, ...rest] = arr'), {
@@ -1138,7 +1235,8 @@ test('export const [ pattern ]', (t) => {
     exports: [
       { name: 'a', position: [0, 14, 15] },
       { name: 'rest', position: [0, 20, 24] }
-    ]
+    ],
+    moduleSyntax: true
   })
 
   t.alike(lex('export const [a, [b, c]] = arr'), {
@@ -1147,7 +1245,8 @@ test('export const [ pattern ]', (t) => {
       { name: 'a', position: [0, 14, 15] },
       { name: 'b', position: [0, 18, 19] },
       { name: 'c', position: [0, 21, 22] }
-    ]
+    ],
+    moduleSyntax: true
   })
 })
 
@@ -1165,63 +1264,72 @@ test('export const { pattern } = require', (t) => {
     exports: [
       { name: 'a', position: [0, 15, 16] },
       { name: 'b', position: [0, 18, 19] }
-    ]
+    ],
+    moduleSyntax: true
   })
 })
 
 test('export const unicode name', (t) => {
   t.alike(lex('export const caf\u00e9 = 1'), {
     imports: [],
-    exports: [{ name: 'caf\u00e9', position: [0, 13, 18] }]
+    exports: [{ name: 'caf\u00e9', position: [0, 13, 18] }],
+    moduleSyntax: true
   })
 })
 
 test('export function name () {}', (t) => {
   t.alike(lex('export function foo () {}'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 16, 19] }]
+    exports: [{ name: 'foo', position: [0, 16, 19] }],
+    moduleSyntax: true
   })
 })
 
 test('export function* name () {}', (t) => {
   t.alike(lex('export function* gen() {}'), {
     imports: [],
-    exports: [{ name: 'gen', position: [0, 17, 20] }]
+    exports: [{ name: 'gen', position: [0, 17, 20] }],
+    moduleSyntax: true
   })
 })
 
 test('export async function name', (t) => {
   t.alike(lex('export async function foo() {}'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 22, 25] }]
+    exports: [{ name: 'foo', position: [0, 22, 25] }],
+    moduleSyntax: true
   })
 })
 
 test('export async function* name', (t) => {
   t.alike(lex('export async function* gen() {}'), {
     imports: [],
-    exports: [{ name: 'gen', position: [0, 23, 26] }]
+    exports: [{ name: 'gen', position: [0, 23, 26] }],
+    moduleSyntax: true
   })
 })
 
 test('export class Name {}', (t) => {
   t.alike(lex('export class Foo {}'), {
     imports: [],
-    exports: [{ name: 'Foo', position: [0, 13, 16] }]
+    exports: [{ name: 'Foo', position: [0, 13, 16] }],
+    moduleSyntax: true
   })
 })
 
 test('export default value', (t) => {
   t.alike(lex('export default 42'), {
     imports: [],
-    exports: [{ name: 'default', position: [0, 7, 14] }]
+    exports: [{ name: 'default', position: [0, 7, 14] }],
+    moduleSyntax: true
   })
 })
 
 test('export { name }', (t) => {
   t.alike(lex('export { foo }'), {
     imports: [],
-    exports: [{ name: 'foo', position: [0, 9, 12] }]
+    exports: [{ name: 'foo', position: [0, 9, 12] }],
+    moduleSyntax: true
   })
 })
 
@@ -1231,21 +1339,24 @@ test('export { name, name }', (t) => {
     exports: [
       { name: 'foo', position: [0, 9, 12] },
       { name: 'bar', position: [0, 14, 17] }
-    ]
+    ],
+    moduleSyntax: true
   })
 })
 
 test('export { name as name }', (t) => {
   t.alike(lex('export { foo as bar }'), {
     imports: [],
-    exports: [{ name: 'bar', position: [0, 16, 19] }]
+    exports: [{ name: 'bar', position: [0, 16, 19] }],
+    moduleSyntax: true
   })
 })
 
 test('export { name as "string name" }', (t) => {
   t.alike(lex('export { x as "str" }'), {
     imports: [],
-    exports: [{ name: 'str', position: [0, 15, 18] }]
+    exports: [{ name: 'str', position: [0, 15, 18] }],
+    moduleSyntax: true
   })
 })
 
@@ -1260,7 +1371,8 @@ test("import 'id'", (t) => {
         position: [0, 8, 16]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1275,7 +1387,8 @@ test("import 'id' with { type: 'name' }", (t) => {
         position: [0, 8, 16]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 
   t.alike(lex("import './foo.js' with { type: 'script', imports: './imports.json' }"), {
@@ -1288,7 +1401,8 @@ test("import 'id' with { type: 'name' }", (t) => {
         position: [0, 8, 16]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1303,7 +1417,8 @@ test("import * as from 'id'", (t) => {
         position: [0, 22, 30]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1318,7 +1433,8 @@ test("import default from 'id'", (t) => {
         position: [0, 17, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1333,7 +1449,8 @@ test("import { name } from 'id'", (t) => {
         position: [0, 21, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1348,7 +1465,8 @@ test("import { name, name as name } from 'id'", (t) => {
         position: [0, 33, 41]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1363,7 +1481,8 @@ test('import { "string name" as name } from "id"', (t) => {
         position: [0, 28, 36]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1378,7 +1497,8 @@ test("import { unicode } from 'id'", (t) => {
         position: [0, 23, 31]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1393,7 +1513,8 @@ test("import { name } from 'id' with { type: 'name' }", (t) => {
         position: [0, 21, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 
   t.alike(
@@ -1408,7 +1529,8 @@ test("import { name } from 'id' with { type: 'name' }", (t) => {
           position: [0, 21, 29]
         }
       ],
-      exports: []
+      exports: [],
+      moduleSyntax: true
     }
   )
 })
@@ -1424,7 +1546,8 @@ test("import default, { name } from 'id'", (t) => {
         position: [0, 26, 34]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1439,7 +1562,8 @@ test("import default, { name, name as name } from 'id'", (t) => {
         position: [0, 38, 46]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1454,7 +1578,8 @@ test("import default, * as namespace from 'id'", (t) => {
         position: [0, 26, 34]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1469,7 +1594,8 @@ test("import('id')", (t) => {
         position: [0, 8, 16]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -1484,7 +1610,8 @@ test("import('id', { with: { type: 'name' } })", (t) => {
         position: [0, 8, 16]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex('import("./foo.js", { with: { type: "json", imports: "./imports.json" } })'), {
@@ -1497,7 +1624,8 @@ test("import('id', { with: { type: 'name' } })", (t) => {
         position: [0, 8, 16]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -1512,7 +1640,8 @@ test("import.meta.resolve('id')", (t) => {
         position: [0, 21, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1527,7 +1656,8 @@ test('import.meta.resolve("id")', (t) => {
         position: [0, 21, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1542,7 +1672,8 @@ test("import.meta.resolve('id', { with: { imports: 'id' } })", (t) => {
         position: [0, 21, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1561,7 +1692,8 @@ test("import.meta.resolve('id', import.meta.url, { with: { imports: 'id' } })", 
           position: [0, 21, 29]
         }
       ],
-      exports: []
+      exports: [],
+      moduleSyntax: true
     }
   )
 })
@@ -1577,14 +1709,16 @@ test("import.meta.resolve('id', import.meta.url, {})", (t) => {
         position: [0, 21, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
 test("import.meta.resolve('id', import.meta.url, opts)", (t) => {
   t.alike(lex("import.meta.resolve('./foo.js', import.meta.url, opts)"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1593,7 +1727,8 @@ test("import.meta.resolve('id', notTheModule, { with: { imports: 'id' } })", (t)
     lex("import.meta.resolve('./foo.js', notTheModule, { with: { imports: './imports.json' } })"),
     {
       imports: [],
-      exports: []
+      exports: [],
+      moduleSyntax: true
     }
   )
 })
@@ -1613,7 +1748,8 @@ test("import.meta.resolve('id', import.meta.filename, { with: { imports: 'id' } 
           position: [0, 21, 29]
         }
       ],
-      exports: []
+      exports: [],
+      moduleSyntax: true
     }
   )
 })
@@ -1621,14 +1757,16 @@ test("import.meta.resolve('id', import.meta.filename, { with: { imports: 'id' } 
 test("import.meta.addon.resolve('id', { with: { imports: 'id' } })", (t) => {
   t.alike(lex("import.meta.addon.resolve('./foo.bare', { with: { imports: './imports.json' } })"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
 test("import.meta.asset('id', { with: { imports: 'id' } })", (t) => {
   t.alike(lex("import.meta.asset('./foo.txt', { with: { imports: './imports.json' } })"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1643,7 +1781,8 @@ test('import.meta.addon()', (t) => {
         position: [0, 18, 18]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1658,7 +1797,8 @@ test("import.meta.addon('id')", (t) => {
         position: [0, 19, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1673,7 +1813,8 @@ test('import.meta.addon("id")', (t) => {
         position: [0, 19, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1688,7 +1829,8 @@ test("import.meta.addon('id', import.meta.url)", (t) => {
         position: [0, 19, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1703,7 +1845,8 @@ test('import.meta.addon("id", import.meta.url)', (t) => {
         position: [0, 19, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1718,14 +1861,16 @@ test("import.meta.addon('id', import.meta.filename)", (t) => {
         position: [0, 19, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
 test("import.meta.addon('id', notTheModule)", (t) => {
   t.alike(lex("import.meta.addon('./foo.bare', notTheModule)"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1740,7 +1885,8 @@ test('import.meta.addon.resolve()', (t) => {
         position: [0, 26, 26]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1755,7 +1901,8 @@ test("import.meta.addon.resolve('id')", (t) => {
         position: [0, 27, 37]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1770,7 +1917,8 @@ test('import.meta.addon.resolve("id")', (t) => {
         position: [0, 27, 37]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1785,7 +1933,8 @@ test("import.meta.asset('id')", (t) => {
         position: [0, 19, 28]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1800,7 +1949,8 @@ test('import.meta.asset("id")', (t) => {
         position: [0, 19, 28]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1815,7 +1965,8 @@ test("export * from 'id'", (t) => {
         position: [0, 15, 23]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1830,7 +1981,8 @@ test("export * as from 'id'", (t) => {
         position: [0, 22, 30]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1845,7 +1997,8 @@ test("export { name } from 'id'", (t) => {
         position: [0, 21, 29]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1860,7 +2013,8 @@ test("export { name, name as name } from 'id'", (t) => {
         position: [0, 33, 41]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -1875,7 +2029,8 @@ test("__export(require('id'))", (t) => {
         position: [9, 18, 26]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -1890,7 +2045,8 @@ test("__exportStar(require('id'))", (t) => {
         position: [13, 22, 30]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -1905,7 +2061,8 @@ test("module.__exportStar(require('id'))", (t) => {
         position: [21, 30, 38]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -1920,14 +2077,16 @@ test("module.__export(require('id'))", (t) => {
         position: [13, 22, 30]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test("/* require('id') */", (t) => {
   t.alike(lex("/* require('./foo.js') */"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("/* require('./foo.js') */ require('./bar.js')"), {
@@ -1940,7 +2099,8 @@ test("/* require('id') */", (t) => {
         position: [26, 35, 43]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("/* require('./foo.js')\nrequire('./bar.js') */ require('./baz.js')"), {
@@ -1953,14 +2113,16 @@ test("/* require('id') */", (t) => {
         position: [46, 55, 63]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test("// require('id')", (t) => {
   t.alike(lex("// require('./foo.js')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("// require('./foo.js')\nrequire('./bar.js')"), {
@@ -1973,7 +2135,8 @@ test("// require('id')", (t) => {
         position: [23, 32, 40]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -1988,7 +2151,8 @@ test('comments between tokens', (t) => {
         position: [0, 16, 24]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("import def /* c */ from './foo.js'"), {
@@ -2001,7 +2165,8 @@ test('comments between tokens', (t) => {
         position: [0, 25, 33]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -2016,7 +2181,8 @@ test('vertical tab and form feed as trivia', (t) => {
         position: [0, 10, 18]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("require\f('./foo.js')"), {
@@ -2029,7 +2195,8 @@ test('vertical tab and form feed as trivia', (t) => {
         position: [0, 10, 18]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2044,7 +2211,8 @@ test('carriage return as line terminator', (t) => {
         position: [1, 10, 18]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2059,7 +2227,8 @@ test("'\\\\'; require('id')", (t) => {
         position: [6, 15, 23]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2074,14 +2243,16 @@ test('escaped quote in specifier', (t) => {
         position: [0, 9, 13]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('unterminated string in specifier', (t) => {
   t.alike(lex("require('./foo.js"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2096,7 +2267,8 @@ test("/regex/; require('id')", (t) => {
         position: [5, 14, 22]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("/'/g; require('./foo.js')"), {
@@ -2109,7 +2281,8 @@ test("/regex/; require('id')", (t) => {
         position: [6, 15, 23]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("/[/]/; require('./foo.js')"), {
@@ -2122,7 +2295,8 @@ test("/regex/; require('id')", (t) => {
         position: [7, 16, 24]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("/\\\\/; require('./foo.js')"), {
@@ -2135,7 +2309,8 @@ test("/regex/; require('id')", (t) => {
         position: [6, 15, 23]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("/[/]/g\nrequire('./foo.js')"), {
@@ -2148,7 +2323,8 @@ test("/regex/; require('id')", (t) => {
         position: [7, 16, 24]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("1 / 2; require('./foo.js')"), {
@@ -2161,7 +2337,8 @@ test("/regex/; require('id')", (t) => {
         position: [7, 16, 24]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("1 / 2 / 3; require('./foo.js')"), {
@@ -2174,19 +2351,22 @@ test("/regex/; require('id')", (t) => {
         position: [11, 20, 28]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('regular expression content is inert', (t) => {
   t.alike(lex("const re = /require\\('x'\\)/"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("function f() { return /require\\('x'\\)/ }"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2201,7 +2381,8 @@ test('division does not swallow require()', (t) => {
         position: [22, 31, 39]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2216,7 +2397,8 @@ test('unterminated regex falls back to division', (t) => {
         position: [4, 13, 21]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2231,7 +2413,8 @@ test('require() inside template substitution', (t) => {
         position: [13, 22, 30]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2246,14 +2429,16 @@ test('require() inside nested template substitution', (t) => {
         position: [8, 17, 25]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('template content is inert', (t) => {
   t.alike(lex('const s = `require("./foo.js")`'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2268,7 +2453,8 @@ test('braces inside template substitution', (t) => {
         position: [26, 35, 43]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2283,250 +2469,316 @@ test("#!/shebang require('id')", (t) => {
         position: [20, 29, 37]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('invalid require', (t) => {
   t.alike(lex("requires('./foo.js')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("'require(\\'./foo.js\\')'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex('"require(\'./foo.js\')"'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("`require('./foo.js')`"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('concatenated specifier is not require()', (t) => {
   t.alike(lex("require('./' + n)"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex('require("./" + n)'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("require('./foo/' + n + '.js')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("require.resolve('./' + n)"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("require.addon('./' + n)"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("require.asset('./' + n)"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('concatenated specifier is not import()', (t) => {
   t.alike(lex("import('./' + n)"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex('import("./" + n)'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("import('./foo/' + n + '.js')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('invalid import', (t) => {
   t.alike(lex("imported from './foo.js'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("'import' './foo.js'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("'import \\'./foo.js\\''"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex('"import \'./foo.js\'"'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("`import './foo.js'`"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex(`/[\\\\]'/; 'import "./foo.js"'`), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('member access is not require()', (t) => {
   t.alike(lex("obj.require('./foo.js')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("obj?.require('./foo.js')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('require member that is not a call is not require()', (t) => {
   t.alike(lex('require.cache'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex('require.main'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("require.addon.notResolve('./foo.bare')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('member access is not module.exports', (t) => {
   t.alike(lex('module.id'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex('module.parent'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex('module'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('identifier containing keyword is not require()', (t) => {
   t.alike(lex("_require('./foo.js')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("myrequire('./foo.js')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("requires('./foo.js')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('identifier containing keyword is not exports', (t) => {
   t.alike(lex('myexports.foo = 1'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
+  })
+})
+
+test('import.meta', (t) => {
+  t.alike(lex('console.log(import.meta.url)'), {
+    imports: [],
+    exports: [],
+    moduleSyntax: true
+  })
+})
+
+test('import and export as property names', (t) => {
+  t.alike(lex("const o = { import: 1, export: require('./foo.js') }; o.import; o.export"), {
+    imports: [
+      {
+        specifier: './foo.js',
+        type: REQUIRE,
+        names: [],
+        attributes: {},
+        position: [31, 40, 48]
+      }
+    ],
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('import type default from "id"', (t) => {
   t.alike(lex("import type Foo from './foo'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('import type { name } from "id"', (t) => {
   t.alike(lex("import type { Foo } from './foo'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('import type { name, name } from "id"', (t) => {
   t.alike(lex("import type { Foo, Bar } from './foo'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('import type * as namespace from "id"', (t) => {
   t.alike(lex("import type * as Foo from './foo'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('import type { name as name } from "id"', (t) => {
   t.alike(lex("import type { Foo as Bar } from './foo'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('export type { name } from "id"', (t) => {
   t.alike(lex("export type { Foo } from './foo'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('export type { name }', (t) => {
   t.alike(lex('export type { Foo }'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('export type * from "id"', (t) => {
   t.alike(lex("export type * from './foo'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('export type * as namespace from "id"', (t) => {
   t.alike(lex("export type * as ns from './foo'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('import { type name } from "id"', (t) => {
   t.alike(lex("import { type Foo } from './foo'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2541,7 +2793,8 @@ test('import { type name, name } from "id"', (t) => {
         position: [0, 31, 36]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -2556,7 +2809,8 @@ test('import { type name as name, name } from "id"', (t) => {
         position: [0, 36, 41]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -2571,14 +2825,16 @@ test('import default, { type name, name } from "id"', (t) => {
         position: [0, 36, 41]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
 test('export { type name } from "id"', (t) => {
   t.alike(lex("export { type Foo } from './foo'"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2593,7 +2849,8 @@ test('export { type name, name } from "id"', (t) => {
         position: [0, 31, 36]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
@@ -2608,21 +2865,24 @@ test('export { name, type name } from "id"', (t) => {
         position: [0, 31, 36]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
 test('export { type name }', (t) => {
   t.alike(lex('export { type Foo }'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: true
   })
 })
 
 test('export { type name, name }', (t) => {
   t.alike(lex('export { type Foo, Bar }'), {
     imports: [],
-    exports: [{ name: 'Bar', position: [0, 19, 22] }]
+    exports: [{ name: 'Bar', position: [0, 19, 22] }],
+    moduleSyntax: true
   })
 })
 
@@ -2637,7 +2897,8 @@ test("import name = require('id')", (t) => {
         position: [13, 22, 27]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2652,21 +2913,24 @@ test("export import name = require('id')", (t) => {
         position: [20, 29, 34]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('import name = namespace.member', (t) => {
   t.alike(lex('import foo = Bar.Baz'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('export = value', (t) => {
   t.alike(lex('export = foo'), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2681,28 +2945,32 @@ test("export = require('id')", (t) => {
         position: [9, 18, 23]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('type annotation: import("id").name', (t) => {
   t.alike(lex("let x: import('./foo').Bar"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('type alias: typeof import("id")', (t) => {
   t.alike(lex("type X = typeof import('./foo')"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
 test('type alias: import("id").name', (t) => {
   t.alike(lex("type X = import('./foo').Y"), {
     imports: [],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2717,7 +2985,8 @@ test('type annotation with initializer', (t) => {
         position: [15, 24, 32]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("const x: import('./skip') = require('./foo.js')"), {
@@ -2730,7 +2999,8 @@ test('type annotation with initializer', (t) => {
         position: [28, 37, 45]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2745,7 +3015,8 @@ test('type alias with generic parameters', (t) => {
         position: [33, 42, 50]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2760,7 +3031,8 @@ test('type alias with function type arrow', (t) => {
         position: [40, 49, 57]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("type F = () => import('./skip')\nrequire('./foo.js')"), {
@@ -2773,7 +3045,8 @@ test('type alias with function type arrow', (t) => {
         position: [32, 41, 49]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2788,7 +3061,8 @@ test('multi-line union type', (t) => {
         position: [21, 30, 38]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2803,7 +3077,8 @@ test('string inside skipped type', (t) => {
         position: [25, 34, 42]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2818,7 +3093,8 @@ test('template literal inside skipped type', (t) => {
         position: [36, 45, 53]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 
   t.alike(lex("type X = `${import('./skip')}`\nrequire('./foo.js')"), {
@@ -2831,7 +3107,8 @@ test('template literal inside skipped type', (t) => {
         position: [31, 40, 48]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   })
 })
 
@@ -2912,7 +3189,8 @@ test('every view lexes its whole byte range', (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   }
 
   const { buffer, byteOffset } = source
@@ -2949,7 +3227,8 @@ test('every view of a shared array buffer lexes its whole byte range', (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   }
 
   for (const view of [new Uint8Array(buffer), new Uint16Array(buffer), new DataView(buffer)]) {
@@ -2973,7 +3252,8 @@ test('a view lexes only its own range', (t) => {
         position: [0, 9, 17]
       }
     ],
-    exports: []
+    exports: [],
+    moduleSyntax: false
   }
 
   t.alike(lex(new Uint8Array(buffer.buffer, buffer.byteOffset + offset, length)), expected)
@@ -2981,10 +3261,10 @@ test('a view lexes only its own range', (t) => {
 })
 
 test('empty input', (t) => {
-  t.alike(lex(Buffer.alloc(0)), { imports: [], exports: [] })
-  t.alike(lex(new Uint8Array(0)), { imports: [], exports: [] })
-  t.alike(lex(new DataView(new ArrayBuffer(0))), { imports: [], exports: [] })
-  t.alike(lex(''), { imports: [], exports: [] })
+  t.alike(lex(Buffer.alloc(0)), { imports: [], exports: [], moduleSyntax: false })
+  t.alike(lex(new Uint8Array(0)), { imports: [], exports: [], moduleSyntax: false })
+  t.alike(lex(new DataView(new ArrayBuffer(0))), { imports: [], exports: [], moduleSyntax: false })
+  t.alike(lex(''), { imports: [], exports: [], moduleSyntax: false })
 })
 
 test('binding requires a buffer', (t) => {
@@ -3035,8 +3315,8 @@ test('binding bounds checks the offset and length', (t) => {
     t.exception.all(() => binding.lex(buffer, offset, length), /out of bounds/)
   }
 
-  t.alike(binding.lex(buffer, 0, 8), { imports: [], exports: [] })
-  t.alike(binding.lex(buffer, 8, 0), { imports: [], exports: [] })
+  t.alike(binding.lex(buffer, 0, 8), { imports: [], exports: [], moduleSyntax: false })
+  t.alike(binding.lex(buffer, 8, 0), { imports: [], exports: [], moduleSyntax: false })
 })
 
 test('binding bounds checks a shared offset and length', (t) => {
@@ -3054,8 +3334,8 @@ test('binding bounds checks a shared offset and length', (t) => {
     t.exception.all(() => binding.lex(buffer, offset, length), /out of bounds/)
   }
 
-  t.alike(binding.lex(buffer, 0, 8), { imports: [], exports: [] })
-  t.alike(binding.lex(buffer, 8, 0), { imports: [], exports: [] })
+  t.alike(binding.lex(buffer, 0, 8), { imports: [], exports: [], moduleSyntax: false })
+  t.alike(binding.lex(buffer, 8, 0), { imports: [], exports: [], moduleSyntax: false })
 })
 
 test('binding does not run JavaScript while lexing', (t) => {
@@ -3080,7 +3360,7 @@ test('a detached array buffer lexes as empty', (t) => {
 
   structuredClone(buffer, { transfer: [buffer] })
 
-  t.alike(lex(view), { imports: [], exports: [] })
+  t.alike(lex(view), { imports: [], exports: [], moduleSyntax: false })
 })
 
 test('a resized input does not outlive the borrow', (t) => {
