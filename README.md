@@ -18,7 +18,8 @@ lex(`
 //   ],
 //   exports: [
 //     { name: 'bar', position: [ 37, 45, 48 ] }
-//   ]
+//   ],
+//   moduleSyntax: false
 // }
 ```
 

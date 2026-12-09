@@ -137,6 +137,10 @@ typedef struct {
   uint32_t attributes_len;
   uint32_t attributes_cap;
 
+  // Set on syntax that only an ES module may contain: an import or export
+  // statement, or 'import.meta'.
+  bool module_syntax;
+
   bare_module_lexer_import_t imports_inline[BARE_MODULE_LEXER__INLINE_IMPORTS];
   bare_module_lexer_export_t exports_inline[BARE_MODULE_LEXER__INLINE_EXPORTS];
   bare_module_lexer_name_t names_inline[BARE_MODULE_LEXER__INLINE_NAMES];
@@ -159,6 +163,8 @@ bare_module_lexer_init(bare_module_lexer_t *ctx) {
   V(names);
   V(attributes);
 #undef V
+
+  ctx->module_syntax = false;
 }
 
 static inline void
@@ -1704,6 +1710,8 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
 
             err = bare_module_lexer__add_import(ctx, is, ss, se, type, names, attributes);
             if (err < 0) goto err;
+
+            ctx->module_syntax = true;
           }
         }
 
@@ -1729,6 +1737,8 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
           // import\.meta
           if (bare_module_lexer__at_kw(s, n, i, "meta", 4)) {
             i += 4;
+
+            ctx->module_syntax = true;
 
             i = bare_module_lexer__skip_trivia(s, n, i);
 
@@ -1960,6 +1970,8 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
             }
 
             // export {[^}]*}
+            ctx->module_syntax = true;
+
             size_t resume = i;
 
             i = bs;
@@ -2067,12 +2079,16 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
         else if (bare_module_lexer__at_kw(s, n, i, "const", 5)) {
           i += 5;
 
+          ctx->module_syntax = true;
+
           goto declarations;
         }
 
         // export let
         else if (bare_module_lexer__at_kw(s, n, i, "let", 3)) {
           i += 3;
+
+          ctx->module_syntax = true;
 
           goto declarations;
         }
@@ -2081,12 +2097,16 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
         else if (bare_module_lexer__at_kw(s, n, i, "var", 3)) {
           i += 3;
 
+          ctx->module_syntax = true;
+
           goto declarations;
         }
 
         // export function
         else if (bare_module_lexer__at_kw(s, n, i, "function", 8)) {
           i += 8;
+
+          ctx->module_syntax = true;
 
           i = bare_module_lexer__skip_trivia(s, n, i);
 
@@ -2103,6 +2123,8 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
           if (bare_module_lexer__at_kw(s, n, p, "function", 8)) {
             i = bare_module_lexer__skip_trivia(s, n, p + 8);
 
+            ctx->module_syntax = true;
+
             // export async function\*
             if (c(0) == '*') i++;
 
@@ -2113,6 +2135,8 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
         // export class
         else if (bare_module_lexer__at_kw(s, n, i, "class", 5)) {
           i += 5;
+
+          ctx->module_syntax = true;
 
           goto declaration;
         }
@@ -2130,6 +2154,8 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
 
           err = bare_module_lexer__add_export(ctx, es, ss, se);
           if (err < 0) goto err;
+
+          ctx->module_syntax = true;
         }
 
         continue;
@@ -2467,6 +2493,8 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
         if (!type_only) {
           err = bare_module_lexer__add_import(ctx, is, ss, se, type, names, attributes);
           if (err < 0) goto err;
+
+          ctx->module_syntax = true;
         }
       }
     }
