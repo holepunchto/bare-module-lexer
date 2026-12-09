@@ -1080,6 +1080,41 @@ bare_module_lexer__lex_jsx(const utf8_t *s, size_t n, size_t *pi, int *depth, bo
   return false;
 }
 
+// Peek for '.defineProperty(exports, "name"' or the same with
+// 'module.exports' at i, just past 'Object', without consuming it, so that
+// the call still lexes as ordinary code. Returns whether it matched, with the
+// range of the name.
+static inline bool
+bare_module_lexer__peek_define_property(const utf8_t *s, size_t n, size_t i, size_t *start, size_t *end) {
+  i = bare_module_lexer__skip_trivia(s, n, i);
+  if (i >= n || s[i] != '.') return false;
+
+  i = bare_module_lexer__skip_trivia(s, n, i + 1);
+  if (!bare_module_lexer__at_kw(s, n, i, "defineProperty", 14)) return false;
+
+  i = bare_module_lexer__skip_trivia(s, n, i + 14);
+  if (i >= n || s[i] != '(') return false;
+
+  i = bare_module_lexer__skip_trivia(s, n, i + 1);
+
+  if (bare_module_lexer__at_kw(s, n, i, "module", 6)) {
+    i = bare_module_lexer__skip_trivia(s, n, i + 6);
+    if (i >= n || s[i] != '.') return false;
+
+    i = bare_module_lexer__skip_trivia(s, n, i + 1);
+  }
+
+  if (!bare_module_lexer__at_kw(s, n, i, "exports", 7)) return false;
+
+  i = bare_module_lexer__skip_trivia(s, n, i + 7);
+  if (i >= n || s[i] != ',') return false;
+
+  i = bare_module_lexer__skip_trivia(s, n, i + 1);
+  if (i >= n || (s[i] != '\'' && s[i] != '"')) return false;
+
+  return bare_module_lexer__lex_string(s, n, &i, start, end);
+}
+
 // Parse a '.addon[.resolve]', '.asset', or '.resolve' member suffix at i
 // (s[i] == '.'), OR'ing the matching type flags. Returns the index past the
 // suffix and any trailing trivia, or i unchanged when the members don't
@@ -1846,6 +1881,18 @@ bare_module_lexer__lex(bare_module_lexer_t *ctx, const utf8_t *s, size_t n) {
               }
             }
           }
+        }
+
+        continue;
+      }
+
+      // Object\.defineProperty\((module\.)?exports, ['"]
+      if (bare_module_lexer__match_kw(s, ks, kl, "Object", 6)) {
+        prev = bare_module_lexer__prev_expr;
+
+        if (bare_module_lexer__peek_define_property(s, n, ke, &ss, &se)) {
+          err = bare_module_lexer__add_export(ctx, ks, ss, se);
+          if (err < 0) goto err;
         }
 
         continue;

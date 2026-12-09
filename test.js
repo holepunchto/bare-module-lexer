@@ -739,6 +739,40 @@ test('module.exports["name"]', (t) => {
   })
 })
 
+test('Object.defineProperty(exports, name)', (t) => {
+  t.alike(
+    lex(
+      "Object.defineProperty(exports, 'foo', { enumerable: true, get: function () { return bar.foo } })"
+    ),
+    {
+      imports: [],
+      exports: [{ name: 'foo', position: [0, 32, 35] }],
+      moduleSyntax: false
+    }
+  )
+})
+
+test('Object.defineProperty(module.exports, name)', (t) => {
+  t.alike(lex('Object.defineProperty(module.exports, "foo", { value: 42 })'), {
+    imports: [],
+    exports: [{ name: 'foo', position: [0, 39, 42] }],
+    moduleSyntax: false
+  })
+})
+
+test('Object.defineProperty of something other than exports', (t) => {
+  t.alike(
+    lex(
+      "Object.defineProperty(foo, 'bar', {}); a.Object.defineProperty(exports, 'baz', {}); Object.keys(exports)"
+    ),
+    {
+      imports: [],
+      exports: [],
+      moduleSyntax: false
+    }
+  )
+})
+
 test('module.exports = {}', (t) => {
   t.alike(lex('module.exports = {}'), {
     imports: [],
